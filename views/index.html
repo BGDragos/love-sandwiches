@@ -1,27 +1,93 @@
-<body>
-    <button onclick="window.location.reload()">Run Program</button>
-    <div id="terminal"></div>
+<style>
+    body {
+        margin: 0;
+        background: #111;
+        color: #f4f4f0;
+        font-family: Arial, sans-serif;
+    }
 
-    <script>
+    button {
+        width: 200px;
+        height: 40px;
+        background-color: #E84610;
+        border: 1px solid grey;
+        color: white;
+        text-transform: uppercase;
+        margin: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    #terminal {
+        background: #000;
+        color: #d6ffd6;
+        min-height: 380px;
+        width: min(730px, calc(100% - 20px));
+        margin: 0 10px 20px;
+        padding: 1rem;
+        box-sizing: border-box;
+        font-family: Menlo, Consolas, monospace;
+        font-size: 15px;
+        line-height: 1.45;
+        white-space: pre-wrap;
+    }
+</style>
+
+<button onclick="window.location.reload()">Run Program</button>
+<div id="terminal">Welcome to Love Sandwiches Data Automation
+
+This page is the terminal window. The program itself starts only
+when the terminal server is running.
+
+From the love-sandwiches folder:
+
+    npm install
+    node index.js
+
+Then open http://127.0.0.1:8000 and press Run Program.
+
+The script asks for six sales numbers, separated by commas.
+Example: 10,20,30,40,50,60
+
+It writes those numbers to a Google Sheet, so creds.json
+(a Google service account) has to be in this folder.
+Without that file, Python stops as soon as it starts.</div>
+
+<script>
+    var terminalBox = document.getElementById("terminal");
+
+    function showOffline(message) {
+        terminalBox.textContent = message;
+    }
+
+    try {
         var term = new Terminal({
             cols: 80,
             rows: 24
         });
-        term.open(document.getElementById('terminal'));
-        term.writeln('Running startup command: python3 run.py');
-        term.writeln('');
+        term.open(terminalBox);
+        term.writeln("Running startup command: python3 run.py");
+        term.writeln("");
 
-        var ws = new WebSocket(location.protocol.replace('http', 'ws') + '//' + location.hostname + (location.port ? (
-            ':' + location.port) : '') + '/');
+        var ws = new WebSocket(location.protocol.replace("http", "ws") + "//" + location.hostname + (location.port ? (
+            ":" + location.port) : "") + "/");
 
         ws.onopen = function () {
             new attach.attach(term, ws);
         };
 
-        ws.onerror = function (e) {
-            console.log(e);
+        ws.onerror = function () {
+            term.writeln("");
+            term.writeln("The terminal server is not running.");
+            term.writeln("In the love-sandwiches folder, run: node index.js");
+            term.writeln("Then open http://127.0.0.1:8000");
         };
-        // Set focus in the terminal
-        document.getElementsByClassName("xterm-helper-textarea")[0].focus();
-    </script>
-</body>
+
+        var helper = document.getElementsByClassName("xterm-helper-textarea")[0];
+        if (helper) {
+            helper.focus();
+        }
+    } catch (error) {
+        showOffline(terminalBox.textContent);
+    }
+</script>

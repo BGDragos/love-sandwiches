@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Sandwiches</title>
+</head>
+<body>
+    <button onclick="window.location.reload()">Run Program</button>
+    <div id="terminal">Welcome to Love Sandwiches Data Automation
+
+This page is the terminal window. The program itself starts only
+when the terminal server is running.
+
+From the love-sandwiches folder:
+
+    npm install
+    node index.js
+
+Then open http://127.0.0.1:8000 and press Run Program.
+
+The script asks for six sales numbers, separated by commas.
+Example: 10,20,30,40,50,60
+
+It writes those numbers to a Google Sheet, so creds.json
+(a Google service account) has to be in this folder.
+Without that file, Python stops as soon as it starts.</div>
+
+    <style>
+        body {
+            margin: 0;
+            background: #111;
+            color: #f4f4f0;
+            font-family: Arial, sans-serif;
+        }
+
+        button {
+            width: 200px;
+            height: 40px;
+            background-color: #E84610;
+            border: 1px solid grey;
+            color: white;
+            text-transform: uppercase;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #terminal {
+            background: #000;
+            color: #d6ffd6;
+            min-height: 380px;
+            width: min(730px, calc(100% - 20px));
+            margin: 0 10px 20px;
+            padding: 1rem;
+            box-sizing: border-box;
+            font-family: Menlo, Consolas, monospace;
+            font-size: 15px;
+            line-height: 1.45;
+            white-space: pre-wrap;
+        }
+    </style>
+</body>
+</html>

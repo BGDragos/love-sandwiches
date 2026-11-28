@@ -57,8 +57,8 @@ def validate_data(values):
 
 def update_worksheet(data, worksheet):
     """
-    Receives a list of integers to be inserted into a worksheet
-    Update the relevant worksheet with the data provided
+    Receives a list of integers to be inserted into a worksheet.
+    Updates the relevant worksheet with the data provided.
     """
     print(f"Updating {worksheet} worksheet...\n")
     worksheet_to_update = SHEET.worksheet(worksheet)
@@ -78,8 +78,8 @@ def calculate_surplus_data(sales_row):
     stock_row = stock[-1]
     
     surplus_data = []
-    for stock, sales in zip(stock_row, sales_row):
-        surplus = int(stock) - sales
+    for stock_item, sales in zip(stock_row, sales_row):
+        surplus = int(stock_item) - sales
         surplus_data.append(surplus)
 
     return surplus_data
